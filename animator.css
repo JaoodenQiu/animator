@@ -1,0 +1,470 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+.drawing-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #3a3a5e;
+  background: #1a1a3e;
+}
+
+.drawing-select-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.delete-drawing {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.drawing-select-label > span {
+  flex-shrink: 0;
+}
+
+.drawing-select {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  background: #0d0d1a;
+  color: #e8d8b0;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a14;
+}
+
+.canvas-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+.controls-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+.draw-tools {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-btn.active {
+  background: #3a3a5e;
+  border-color: #c3e88d;
+  color: #c3e88d;
+}
+
+.controls-toolbar .icon-btn {
+  flex-shrink: 0;
+}
+
+.pause-hint {
+  margin: 0;
+  color: #b8a888;
+  font-size: 12px;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.slider-label {
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.slider input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  accent-color: #8a8aca;
+}
+
+.slider-value {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Parse/eval error overlay on top of the animation canvas. */
+.error-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 24px;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ffb4a8;
+  background: rgba(10, 10, 20, 0.85);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .error-banner { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  background: #06060e;
+  border: 2px solid #6a6a8e;
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 1px rgba(137, 221, 255, 0.12),
+    0 0 0 1px rgba(10, 10, 20, 0.8);
+}
+
+.canvas.draw-mode {
+  cursor: crosshair;
+  border-color: #89ddff;
+}
+
+.draw-btn.active,
+.snap-btn.active {
+  background: #3a3a5e;
+  border-color: #89ddff;
+  color: #89ddff;
+}
+
+.draw-color {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.draw-color input[type="color"] {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #5a5a7e;
+  border-radius: 4px;
+  background: #141428;
+  cursor: pointer;
+}
+
+.draw-hint {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+  margin: 0;
+  padding: 8px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: #b8a888;
+  background: rgba(10, 10, 20, 0.75);
+  pointer-events: none;
+}
+
+.draw-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  z-index: 7;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 14px;
+  max-width: min(420px, calc(100% - 24px));
+  text-align: center;
+  font-size: 13px;
+  font-family: monospace;
+  color: #ffd6a8;
+  background: rgba(60, 28, 12, 0.92);
+  border: 1px solid #e6a07a;
+  border-radius: 4px;
+  pointer-events: none;
+  animation: toast-in 0.2s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.saved-shapes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #5a5a7e;
+  border-radius: 4px;
+  background: #141428;
+}
+
+.saved-shapes-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.saved-shapes-header .icon-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.saved-shapes-title {
+  margin: 0;
+  color: #89ddff;
+  font-size: 12px;
+  font-family: monospace;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.saved-shapes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.saved-shape-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding-left: 12px;
+}
+
+.saved-shape-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.saved-shape-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #c3e88d;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.edit-shape,
+.rename-shape,
+.use-shape,
+.delete-shape {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
